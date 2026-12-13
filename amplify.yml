@@ -3,13 +3,14 @@ frontend:
   phases:
     preBuild:
       commands:
-        - rm -rf node_modules
-        - nvm install 24
-        - nvm use 24
-        - npx --yes pnpm@10 install --frozen-lockfile
+        - curl -fsSL --retry 3 https://github.com/getzola/zola/releases/download/v0.23.6/zola-v0.23.6-x86_64-unknown-linux-musl.tar.gz -o /tmp/zola.tar.gz
+        - echo "7d77a4220a4f699cba2fc0e0c7859f780e887e269159ad4fab90e11ea16c906f  /tmp/zola.tar.gz" | sha256sum -c -
+        - tar -xzf /tmp/zola.tar.gz -C /tmp zola
     build:
       commands:
-        - npx --yes pnpm@10 run build
+        - /tmp/zola check --skip-external-links
+        - /tmp/zola build
+        - cp dist/sitemap.xml dist/sitemap-0.xml
   artifacts:
     baseDirectory: dist
     files:

@@ -1,48 +1,32 @@
 # Repository Guidelines
 
-## Project Structure & Module Organization
+## Project Structure
 
-This is an Astro personal blog. `src/pages/` defines routes such as the home
-page, post pages, RSS, robots, and tag pages. Reusable UI lives in
-`src/components/`, layout shells in `src/layouts/`, styles in `src/styles/`,
-client scripts in `src/scripts/`, shared helpers in `src/utils/`, and i18n
-strings in `src/i18n/`. Content collections are under `src/content/posts/` and
-`src/content/pages/`; their frontmatter schemas are defined in
-`src/content.config.ts`. Static files belong in `public/`, while imported
-images and icons live in `src/assets/`.
+This is a Zola blog. Site settings live in `zola.toml`. Edit the homepage in `content/_index.md`, posts in
+`content/posts/`, and standalone pages in `content/`. Keep existing filenames and heading IDs stable for incoming links.
 
-## Build, Test, and Development Commands
+Tera templates live in `templates/`. Shared components are in `templates/components.html` and SVGs in
+`templates/icons/`. Static assets, CSS and JavaScript live in `static/`. Zola writes generated files to `dist/`. AWS
+Amplify deployment is configured in `amplify.yml`.
 
-Use pnpm 10 via `npx --yes pnpm@10 ...`; Node must be `>=22.12.0`.
+## Development and Validation
 
-- `npx --yes pnpm@10 install --frozen-lockfile`: install exact dependencies.
-- `npx --yes pnpm@10 run dev`: start the Astro dev server.
-- `npx --yes pnpm@10 run build`: run `astro check`, build `dist/`, generate
-  Pagefind search, and copy search assets.
-- `npx --yes pnpm@10 run preview`: preview the built site locally.
-- `npx --yes pnpm@10 run lint`: run ESLint.
-- `npx --yes pnpm@10 run format:check`: verify Prettier formatting.
+Use Zola 0.23.6, matching the version in the Amplify build.
 
-## Coding Style & Naming Conventions
+- `zola serve` starts the development server at http://127.0.0.1:1111/.
+- `zola check` validates content and links. For offline checks, use
+  `zola check --skip-external-links`.
+- `zola build` renders all templates and creates the production site.
 
-Use TypeScript, Astro components, and ESM imports. Prettier enforces 2-space
-indentation, semicolons, double quotes, trailing commas where valid, and
-80-column wrapping. ESLint applies Astro recommendations and forbids `console`.
-Name Astro components in PascalCase, such as `Header.astro`, and utilities in
-camelCase, such as `getSortedPosts.ts`. Keep route filenames aligned with Astro
-conventions.
+Run the link check and build before handing off changes. Preview affected pages on mobile and desktop, including both
+color schemes for style changes.
 
-## Testing Guidelines
+## Coding Style
 
-There is no dedicated unit test suite. Treat `pnpm run lint`,
-`pnpm run format:check`, and `pnpm run build` as the required validation path.
-For content changes, run the dev server and check affected pages, tags, RSS, and
-search behavior when relevant.
+Use two-space indentation in templates, CSS, and JavaScript. Prefer semantic HTML and native browser features. Use TOML
+front matter in Markdown and `@/posts/filename.md` for internal post links.
 
-## Commit & Pull Request Guidelines
+## Commits and Pull Requests
 
-Recent history uses short, imperative subjects such as `Update dependencies` and
-`Remove archives page`; follow that style and keep subjects specific. Pull
-requests should describe the change, list validation commands run, link related
-issues when available, and include screenshots for visible UI or content layout
-changes. Note any generated output changes, especially `public/pagefind/`.
+Use short, imperative commit subjects. Describe changes and validation in pull requests, link related issues when
+available, and include screenshots for visible layout changes.

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+  <p class="breadcrumb"><a href="/">Home</a> » Posts</p>
+  <h1>{{ section.title }}</h1>
+  <p>{{ section.description }}</p>
+  {{ <listing posts={section.pages} heading="h2" /> }}
+{% endblock %}

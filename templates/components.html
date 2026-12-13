@@ -1,0 +1,43 @@
+{% component socials(@config) %}
+  <div class="icons">
+    {% for link in config.extra.socials %}
+      <a href="{{ link.url }}" aria-label="{{ link.name }}" title="{{ link.name }}">
+        {{ <icon name={link.icon} /> }}
+      </a>
+    {% endfor %}
+  </div>
+{% endcomponent %}
+
+{% component published(post) %}
+  <div class="published">
+    {{ <icon name="calendar" /> }}
+    <time datetime="{{ post.date }}">{{ post.date | date(format="%-d %b, %Y", timezone="Europe/Berlin") }}</time>
+  </div>
+{% endcomponent %}
+
+{% component listing(posts, heading) %}
+  <ul class="listing">
+    {% for post in posts %}
+      <li>
+        <{{ heading }}><a href="{{ post.permalink }}">{{ post.title }}</a></{{ heading }}>
+        {{ <published post={post} /> }}
+        <p>{{ post.description }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+{% endcomponent %}
+
+{% component toc(headings) %}
+  <ul>
+    {% for heading in headings %}
+      <li>
+        <a href="#{{ heading.id }}">{{ heading.title | safe }}</a>
+        {% if heading.children %}{{ <toc headings={heading.children} /> }}{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endcomponent %}
+
+{% component icon(name) %}
+  {{ load_data(path="templates/icons/" ~ name ~ ".svg", format="plain") | safe }}
+{% endcomponent %}

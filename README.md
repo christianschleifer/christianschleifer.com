@@ -1,127 +1,51 @@
 # christianschleifer.com
 
-Personal blog of Christian Schleifer, built with Astro and based on the AstroPaper theme.
-
-The site is deployed to AWS Amplify at:
-
-```text
-https://www.christianschleifer.com
-```
-
-## Stack
-
-- Astro
-- TypeScript
-- Tailwind CSS
-- Pagefind for static search
-- Satori and Sharp for generated Open Graph images
-- pnpm for package management
-
-## Content
-
-Blog posts live in:
-
-```text
-src/content/posts/
-```
-
-Static content pages live in:
-
-```text
-src/content/pages/
-```
-
-Site-specific configuration lives in:
-
-```text
-astro-paper.config.ts
-```
+Christian Schleifer’s [personal blog](https://www.christianschleifer.com), built
+with [Zola 0.23.6](https://github.com/getzola/zola/releases/tag/v0.23.6).
 
 ## Development
 
-Install dependencies:
+Install the Zola binary for your platform and run these commands from the repository root.
 
-```bash
-npx --yes pnpm@10 install --frozen-lockfile
+```sh
+zola serve
 ```
 
-Start the local dev server:
+Open [the local site](http://127.0.0.1:1111/) to preview changes. Before publishing, check links and build the site.
 
-```bash
-npx --yes pnpm@10 run dev
+```sh
+zola check
+zola build
 ```
 
-Run linting:
+## Writing
 
-```bash
-npx --yes pnpm@10 run lint
+Create a Markdown file in `content/posts/`. Its filename determines the URL. For example,
+`content/posts/bitmap-in-rust.md` becomes `/posts/bitmap-in-rust/`. Start with TOML front matter.
+
+```toml
++++
+title = "Bitmap in Rust"
+description = "Walk-through implementation of a simple bitmap in Rust."
+date = 2025-01-12T20:00:00+01:00
++++
 ```
 
-Build the production site:
+Use level-two headings for sections. Zola builds the table of contents and highlights fenced code blocks. Link to other
+posts with Markdown such as `[Indices and Bitmaps](@/posts/indices-and-bitmaps.md)` so Zola can check the destination.
 
-```bash
-npx --yes pnpm@10 run build
-```
-
-The build script runs Astro type checks, builds the static site, creates the Pagefind search index, and copies the search assets into `public/pagefind/`.
+For a custom social preview, place a PNG in `static/posts/<slug>/index.png` and set `image = "posts/<slug>/index.png"`
+under `[extra]` in the front matter.
 
 ## Deployment
 
-Deployment is configured in:
+AWS Amplify runs the commands in `amplify.yml` on x86-64 Linux. It verifies the Zola archive checksum, checks internal
+links, builds the site, and publishes `dist/`. Update the release URL and checksum together when upgrading Zola.
 
-```text
-amplify.yml
-```
+## Existing links
 
-The Amplify build uses Node 24 via `nvm` and installs with pnpm:
+Keep the aliases in the post and section front matter. They redirect the former search and tag URLs to the post
+index or to the article previously listed at that URL. They do not appear in the sitemap.
 
-```yaml
-preBuild:
-  commands:
-    - rm -rf node_modules
-    - nvm install 24
-    - nvm use 24
-    - npx --yes pnpm@10 install --frozen-lockfile
-build:
-  commands:
-    - npx --yes pnpm@10 run build
-artifacts:
-  baseDirectory: dist
-```
-
-## Updating From Upstream
-
-This repository tracks the upstream AstroPaper template through the `template` git remote:
-
-```bash
-git remote -v
-```
-
-To update this site to the latest upstream AstroPaper version, ask Codex from the repository root:
-
-```text
-pull in the latest from https://github.com/satnaing/astro-paper
-```
-
-Codex should:
-
-1. Fetch `template/main`.
-2. Merge it into the local `main` branch.
-3. Resolve conflicts by keeping this site's content and configuration.
-4. Preserve local choices documented here, including no `.github`, `.husky`, `.jampack`, `.vscode`, Docker setup, or archives page.
-5. Keep dependencies in `package.json` as major-version ranges such as `6.x`.
-6. Verify with:
-
-```bash
-npx --yes pnpm@10 install --frozen-lockfile
-npx --yes pnpm@10 run lint
-npx --yes pnpm@10 run build
-```
-
-Review the diff before committing the result.
-
-## Notes
-
-- Generated output in `dist/`, `.astro/`, and `public/pagefind/` is ignored.
-- The project intentionally does not keep the upstream AstroPaper demo content, GitHub templates, Docker setup, Husky setup, or VS Code settings.
-- Dependency ranges in `package.json` are major-version ranges such as `6.x` and `4.x`.
+Zola publishes `/sitemap.xml` and lists it in `/robots.txt`. The static sitemap index and the copy made during the
+Amplify build keep `/sitemap-index.xml` and `/sitemap-0.xml` available to crawlers that already know those URLs.

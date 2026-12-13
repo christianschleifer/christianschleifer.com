@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="intro">
+    <h1>{{ section.title }}</h1>
+    {{ section.content | safe }}
+    <nav aria-label="Homepage links">
+      <a href="/about/">About me</a>
+      <a href="/cv/">View CV</a>
+      <a href="/posts/">Read posts</a>
+    </nav>
+    <div class="socials">Social links {{ <socials /> }}</div>
+  </section>
+  <section>
+    <h2>Latest Writing</h2>
+    {% set posts = get_section(path="posts/_index.md") %}
+    {{ <listing posts={posts.pages[:5]} heading="h3" /> }}
+    <p class="all-posts"><a href="/posts/">All Posts →</a></p>
+  </section>
+{% endblock %}

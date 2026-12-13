@@ -1,0 +1,76 @@
+{% set title = config.title %}
+{% set description = config.description %}
+{% if page %}
+  {% set title = page.title ~ " | " ~ config.title %}
+  {% set description = page.description or config.description %}
+{% elif section and section.path != "/" %}
+  {% set title = section.title ~ " | " ~ config.title %}
+  {% set description = section.description or config.description %}
+{% elif not section %}
+  {% set title = "404 Not Found | " ~ config.title %}
+{% endif %}
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description }}">
+    <meta name="author" content="{{ config.author }}">
+    {% if current_url %}
+      <link rel="canonical" href="{{ current_url }}">
+      <meta property="og:url" content="{{ current_url }}">
+    {% else %}
+      <meta name="robots" content="noindex">
+    {% endif %}
+    <meta property="og:type" content="{% if page and page.date %}article{% else %}website{% endif %}">
+    <meta property="og:site_name" content="{{ config.title }}">
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:description" content="{{ description }}">
+    {% if page and page.extra.image %}
+      <meta property="og:image" content="{{ get_url(path=page.extra.image) }}">
+      <meta name="twitter:card" content="summary_large_image">
+    {% endif %}
+    {% block head %}{% endblock %}
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preload" href="/fonts/google-sans-code.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="{{ get_url(path='site.css', cachebust=true) }}">
+    <script defer src="{{ get_url(path='site.js', cachebust=true) }}"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="home" href="/">Home</a>
+      <nav aria-label="Main">
+        {% for item in ["Posts", "About", "CV"] %}
+          {% set path = "/" ~ item | lower ~ "/" %}
+          <a href="{{ path }}"{% if current_path == path %} aria-current="page"{% elif page and page.date and item == "Posts" %} aria-current="location"{% endif %}>{{ item }}</a>
+        {% endfor %}
+        <button id="theme" type="button" aria-label="Dark mode" title="Toggle dark mode" hidden>
+          {{ <icon name="moon" /> }}
+          {{ <icon name="sun" /> }}
+        </button>
+      </nav>
+    </header>
+    <main id="main">
+      {% block content %}{% endblock %}
+    </main>
+    <footer>
+      {{ <socials /> }}
+      <span>Copyright © {{ now() | date(format="%Y") }} <span class="divider">|</span> All rights reserved.</span>
+      <nav aria-label="Legal">
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/imprint/">Imprint</a>
+      </nav>
+    </footer>
+  </body>
+</html>
