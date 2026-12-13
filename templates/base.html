@@ -10,10 +10,11 @@
   {% set title = "404 Not Found | " ~ config.title %}
 {% endif %}
 <!doctype html>
-<html lang="en" id="top">
+<html lang="{{ lang or 'en' }}" id="top">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
     <title>{{ title }}</title>
     <meta name="description" content="{{ description }}">
     <meta name="author" content="{{ config.author }}">
@@ -36,26 +37,25 @@
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="preload" href="/fonts/google-sans-code.woff2" as="font" type="font/woff2" crossorigin>
     <script>
       try {
-        const theme = localStorage.getItem("theme");
-        if (theme) document.documentElement.dataset.theme = theme;
+        const theme = sessionStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
       } catch {}
     </script>
     <link rel="stylesheet" href="{{ get_url(path='site.css', cachebust=true) }}">
     <script defer src="{{ get_url(path='site.js', cachebust=true) }}"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header>
-      <a class="home" href="/">Home</a>
+    <a class="skip" href="#main" lang="en">Skip to content</a>
+    <header lang="en">
+      <a class="home" href="/" aria-label="{{ config.author }} home">{{ config.title }}</a>
       <nav aria-label="Main">
-        {% for item in ["Posts", "About", "CV"] %}
+        {% for item in ["About", "CV", "Posts"] %}
           {% set path = "/" ~ item | lower ~ "/" %}
-          <a href="{{ path }}"{% if current_path == path %} aria-current="page"{% elif page and page.date and item == "Posts" %} aria-current="location"{% endif %}>{{ item }}</a>
+          <a href="{{ path }}"{% if current_path == path %} aria-current="page"{% elif page and page.date and item == "Posts" %} aria-current="location"{% endif %}>{{ "Writing" if item == "Posts" else item }}</a>
         {% endfor %}
-        <button id="theme" type="button" aria-label="Dark mode" title="Toggle dark mode" hidden>
+        <button id="theme" type="button" aria-label="Dark mode for this tab" title="Toggle dark mode for this tab" hidden>
           {{ <icon name="moon" /> }}
           {{ <icon name="sun" /> }}
         </button>
@@ -65,11 +65,15 @@
       {% block content %}{% endblock %}
     </main>
     <footer>
-      {{ <socials /> }}
-      <span>Copyright © {{ now() | date(format="%Y") }} <span class="divider">|</span> All rights reserved.</span>
-      <nav aria-label="Legal">
-        <a href="/privacy-policy/">Privacy Policy</a>
-        <a href="/imprint/">Imprint</a>
+      <span>© {{ config.author }}</span>
+      <nav aria-label="{{ 'Rechtliches' if lang == 'de' else 'Legal' }}">
+        {% if lang == "de" %}
+          <a href="/de/privacy-policy/">Datenschutz</a>
+          <a href="/de/imprint/">Impressum</a>
+        {% else %}
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <a href="/imprint/">Legal Notice</a>
+        {% endif %}
       </nav>
     </footer>
   </body>

@@ -1,0 +1,8 @@
+{
+  "name": "christianschleifer-site",
+  "deploy": {
+    "install": "true",
+    "build": "bash scripts/build-amplify.sh",
+    "output_directory": "dist"
+  }
+}

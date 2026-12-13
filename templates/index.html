@@ -1,19 +1,28 @@
 {% extends "base.html" %}
+{% block head %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": {{ config.author | json_encode | safe }},
+      "url": "{{ current_url | safe }}",
+      "image": "{{ get_url(path='christian-schleifer.jpg') | safe }}",
+      "jobTitle": "Backend Software Engineer",
+      "sameAs": ["{{ config.extra.linkedin | safe }}", "{{ config.extra.github | safe }}"]
+    }
+  </script>
+{% endblock %}
 {% block content %}
   <section class="intro">
+    <div class="portrait">
+      <img src="/christian-schleifer.jpg" alt="{{ config.author }}" width="400" height="400">
+    </div>
     <h1>{{ section.title }}</h1>
-    {{ section.content | safe }}
-    <nav aria-label="Homepage links">
-      <a href="/about/">About me</a>
-      <a href="/cv/">View CV</a>
-      <a href="/posts/">Read posts</a>
+    <div class="bio">{{ section.content | safe }}</div>
+    <nav aria-label="Contact" class="contact">
+      <a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a>
+      <a href="{{ config.extra.linkedin }}">LinkedIn<span aria-hidden="true">↗</span></a>
+      <a href="{{ config.extra.github }}">GitHub<span aria-hidden="true">↗</span></a>
     </nav>
-    <div class="socials">Social links {{ <socials /> }}</div>
-  </section>
-  <section>
-    <h2>Latest Writing</h2>
-    {% set posts = get_section(path="posts/_index.md") %}
-    {{ <listing posts={posts.pages[:5]} heading="h3" /> }}
-    <p class="all-posts"><a href="/posts/">All Posts →</a></p>
   </section>
 {% endblock %}

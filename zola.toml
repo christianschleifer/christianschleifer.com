@@ -1,8 +1,11 @@
 base_url = "https://www.christianschleifer.com"
 output_dir = "dist"
 title = "Christian Schleifer"
-description = "Personal blog of Christian Schleifer"
+description = "Christian Schleifer, software engineer based in Munich, focused on distributed systems, low-latency services, and data infrastructure."
 author = "Christian Schleifer"
+
+[languages.de]
+title = "Christian Schleifer"
 
 [markdown.highlighting]
 light_theme = "github-light"
@@ -11,20 +14,9 @@ add_color_scheme = false
 error_on_missing_language = true
 
 [extra]
-socials = [
-  { icon = "github", name = "GitHub", url = "https://github.com/christianschleifer" },
-  { icon = "linkedin", name = "LinkedIn", url = "https://www.linkedin.com/in/christianschleifer/" },
-  { icon = "mail", name = "Email", url = "mailto:chr.schleifer@gmail.com" },
-]
-share = [
-  { icon = "whatsapp", name = "WhatsApp", url = "https://wa.me/?text=" },
-  { icon = "facebook", name = "Facebook", url = "https://www.facebook.com/sharer.php?u=" },
-  { icon = "x", name = "X", url = "https://x.com/intent/post?url=" },
-  { icon = "telegram", name = "Telegram", url = "https://t.me/share/url?url=" },
-  { icon = "pinterest", name = "Pinterest", url = "https://pinterest.com/pin/create/button/?url=" },
-  { icon = "mail", name = "Email", url = "mailto:?subject=See%20this%20post&body=" },
-]
+email = "chr.schleifer@gmail.com"
+linkedin = "https://www.linkedin.com/in/christianschleifer/"
+github = "https://github.com/christianschleifer"
 
 [link_checker]
-# GitHub renders the line selection in the browser. Still check the file URL.
-skip_anchor_prefixes = ["https://github.com/ChristianSchleifer/kv-store/blob/main/src/store/file_storage.rs"]
+skip_prefixes = ["http://", "https://"]

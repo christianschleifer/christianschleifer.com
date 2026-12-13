@@ -1,114 +1,80 @@
 +++
 title = "Privacy Policy"
+description = "What happens to your data when you visit christianschleifer.com or contact Christian Schleifer, and how to exercise your privacy rights."
 +++
 
-#### Allgemeiner Hinweis und Pflichtinformationen
+<span id="allgemeiner-hinweis-und-pflichtinformationen">This site has no ads, tracking cookies or third-party
+analytics scripts.</span> I don’t profile visitors or make automated decisions about them.
 
-##### Benennung der verantwortlichen Stelle
+## Who is responsible? {#benennung-der-verantwortlichen-stelle}
 
-Verantwortlicher im Sinne der Datenschutzgesetze, insbesondere der EU-Datenschutzgrundverordnung (DSGVO), ist:
+<span id="fragen-an-den-datenschutzbeauftragten">I am the controller under the EU General Data Protection Regulation
+(GDPR).</span> You can contact me about your data at any time.
 
-Christian Schleifer  
-Hermine-von-Parish-Straße 86  
-81245 München  
-Deutschland
+Christian Schleifer\
+Hermine-von-Parish-Straße 86\
+81245 München, Germany\
+[chr.schleifer@gmail.com](mailto:chr.schleifer@gmail.com)
 
-##### Ihre Betroffenenrechte
+## What happens when you visit? {#erfassung-allgemeiner-informationen-beim-besuch-unserer-website}
 
-Unter den angegebenen Kontaktdaten unseres Datenschutzbeauftragten können Sie jederzeit folgende Rechte ausüben:
+<span id="art-und-zweck-der-verarbeitung">I use AWS Amplify in Ireland and the global CloudFront network from
+Amazon Web Services (AWS) to deliver this site.</span> <span id="ssl-verschlüsselung">HTTPS encrypts the connection.</span>
+AWS processes your IP address and logs a 5% sample of requests. The logs can include your IP address, the time,
+the requested URL and query parameters, your browser, the referring page and the response status. AWS also
+provides aggregate figures for traffic, errors and response times.
 
-- Auskunft über Ihre bei uns gespeicherten Daten und deren Verarbeitung (Art. 15 DSGVO),
-- Berichtigung unrichtiger personenbezogener Daten (Art. 16 DSGVO),
-- Löschung Ihrer bei uns gespeicherten Daten (Art. 17 DSGVO),
-- Einschränkung der Datenverarbeitung, sofern wir Ihre Daten aufgrund gesetzlicher Pflichten noch nicht löschen dürfen ( Art. 18 DSGVO),
-- Widerspruch gegen die Verarbeitung Ihrer Daten bei uns (Art. 21 DSGVO) und
-- Datenübertragbarkeit, sofern Sie in die Datenverarbeitung eingewilligt haben oder einen Vertrag mit uns abgeschlossen haben (Art. 20
-  DSGVO).
+<span id="rechtsgrundlage-und-berechtigtes-interesse">My legitimate interests are keeping the site available,
+diagnosing errors and preventing abuse (Article 6(1)(f) GDPR).</span>
+<span id="bereitstellung-vorgeschrieben-oder-erforderlich">You have no legal or contractual obligation to share
+this information. The server needs your IP address to send you the page.</span>
 
-Sofern Sie uns eine Einwilligung erteilt haben, können Sie diese jederzeit mit Wirkung für die Zukunft widerrufen.  
-Sie können sich jederzeit mit einer Beschwerde an eine Aufsichtsbehörde wenden, z. B. an die zuständige Aufsichtsbehörde des Bundeslands
-Ihres Wohnsitzes oder an die für uns als verantwortliche Stelle zuständige Behörde.
+<span id="speicherdauer">Access logs expire after 14 days. [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutRetentionPolicy.html)
+usually completes deletion within a further 72 hours.</span>
 
-Eine Liste der Aufsichtsbehörden (für den nicht-öffentlichen Bereich) mit Anschrift finden Sie unter:
-[BFDI](https://www.bfdi.bund.de/DE/Infothek/Anschriften_Links/anschriften_links-node.html).
+## Light and dark mode
 
-#### Erfassung allgemeiner Informationen beim Besuch unserer Website
+The site follows your device’s appearance setting. If you switch modes, the site saves your choice
+(`light` or `dark`) in your browser’s `sessionStorage` under `theme` for the current tab session.
+The site reads it only to apply your choice across pages. This setting stays on your device
+([§ 25(2) no. 2 TDDDG](https://www.gesetze-im-internet.de/ttdsg/__25.html)).
 
-##### Art und Zweck der Verarbeitung
+## When you contact me {#contact}
 
-Wenn Sie auf unsere Website zugreifen, d. h., wenn Sie sich nicht registrieren oder anderweitig Informationen übermitteln, werden
-automatisch Informationen allgemeiner Natur erfasst. Diese Informationen (Server-Logfiles) beinhalten etwa die Art des Webbrowsers, das
-verwendete Betriebssystem, den Domainnamen Ihres Internet-Service-Providers, Ihre IP-Adresse und ähnliches.
+If you write or call, I use your contact details, the time and the information you share to respond.
+I use Gmail (Google Ireland Limited, Ireland) for email. Phone and postal services handle calls and letters.
+Contact is voluntary. I need a way to reach you to reply.
 
-Sie werden insbesondere zu folgenden Zwecken verarbeitet:
+My legitimate interest is answering your inquiries (Article 6(1)(f) GDPR). If you exercise your privacy rights,
+I process your request to meet my legal obligations (Articles 6(1)(c) and 12–22 GDPR).
 
-- Sicherstellung eines problemlosen Verbindungsaufbaus der Website,
-- Sicherstellung einer reibungslosen Nutzung unserer Website,
-- Auswertung der Systemsicherheit und -stabilität sowie
-- zur Optimierung unserer Website.
+I delete correspondence and call details once I’ve resolved your inquiry. Deleted emails can remain in
+[Gmail’s Trash](https://support.google.com/mail/answer/7401?hl=en) for up to 30 days. I keep records longer only
+where required by law (Article 6(1)(c) GDPR) or as long as needed to establish, exercise or defend legal claims
+(Article 6(1)(f) GDPR).
 
-Wir verwenden Ihre Daten nicht, um Rückschlüsse auf Ihre Person zu ziehen. Informationen dieser Art werden von uns ggfs. anonymisiert
-statistisch ausgewertet, um unseren Internetauftritt und die dahinterstehende Technik zu optimieren.
+## Processing outside the European Economic Area
 
-##### Rechtsgrundlage und berechtigtes Interesse
+[AWS](https://aws.amazon.com/compliance/eu-us-data-privacy-framework/) and
+[Google](https://policies.google.com/privacy/frameworks?hl=en) may process data outside the European Economic
+Area, including in the US. The European Commission’s adequacy decision covers transfers to certified US recipients
+under the EU–US Data Privacy Framework (Article 45 GDPR). Where no adequacy decision applies,
+[AWS](https://aws.amazon.com/compliance/gdpr-center/) and Google use the European Commission’s standard contractual
+clauses (Article 46 GDPR). You can ask me for a copy of the applicable safeguards.
 
-Die Verarbeitung erfolgt gemäß Art. 6 Abs. 1 lit. f DSGVO auf Basis unseres berechtigten Interesses an der Verbesserung der Stabilität und
-Funktionalität unserer Website.
+## Your rights {#ihre-betroffenenrechte}
 
-##### Speicherdauer
+You can request access, correction, erasure, restriction of processing and, where applicable, data portability
+(Articles 15–18 and 20 GDPR). You can also lodge a complaint with a supervisory authority, for example where you
+live or work, or with the [Bavarian Data Protection Authority](https://www.lda.bayern.de/de/beschwerde.html)
+(Article 77 GDPR).
 
-Die Daten werden gelöscht, sobald diese für den Zweck der Erhebung nicht mehr erforderlich sind. Dies ist für die Daten, die der
-Bereitstellung der Website dienen, grundsätzlich der Fall, wenn die jeweilige Sitzung beendet ist.
+## Your right to object {#information-über-ihr-widerspruchsrecht-nach-art-21-dsgvo}
 
-Im Falle der Speicherung der Daten in Logfiles ist dies nach spätestens 14 Tagen der Fall. Eine darüberhinausgehende Speicherung ist
-möglich. In diesem Fall werden die IP-Adressen der Nutzer anonymisiert, sodass eine Zuordnung des aufrufenden Clients nicht mehr möglich
-ist.
+<span id="einzelfallbezogenes-widerspruchsrecht">**You can object at any time to processing based on legitimate
+interests for reasons relating to your particular situation** (Article 21 GDPR).</span>
+<span id="empfänger-eines-widerspruchs">[Email me](mailto:chr.schleifer@gmail.com) or write to the address above.</span>
+I will stop unless I can show compelling legitimate grounds that override your interests, rights and freedoms,
+or I need the data to establish, exercise or defend legal claims.
 
-##### Bereitstellung vorgeschrieben oder erforderlich
-
-Die Bereitstellung der vorgenannten personenbezogenen Daten ist weder gesetzlich noch vertraglich vorgeschrieben. Ohne die IP-Adresse ist
-jedoch der Dienst und die Funktionsfähigkeit unserer Website nicht gewährleistet. Zudem können einzelne Dienste und Services nicht verfügbar
-oder eingeschränkt sein. Aus diesem Grund ist ein Widerspruch ausgeschlossen.
-
-#### SSL-Verschlüsselung {#ssl-verschlüsselung}
-
-Um die Sicherheit Ihrer Daten bei der Übertragung zu schützen, verwenden wir dem aktuellen Stand der Technik entsprechende
-Verschlüsselungsverfahren (z. B. SSL) über HTTPS.
-
-#### Änderungen der Datenschutzbestimmungen {#änderungen-der-datenschutzbestimmungen}
-
-Wir behalten uns vor, diese Datenschutzerklärung anzupassen, damit sie stets den aktuellen rechtlichen Anforderungen entspricht oder um
-Änderungen unserer Leistungen in der Datenschutzerklärung umzusetzen, z.B. bei der Einführung neuer Services. Für Ihren erneuten Besuch gilt
-dann die neue Datenschutzerklärung.
-
-#### Information über Ihr Widerspruchsrecht nach Art. 21 DSGVO {#information-über-ihr-widerspruchsrecht-nach-art-21-dsgvo}
-
-##### Einzelfallbezogenes Widerspruchsrecht
-
-Sie haben das Recht, aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit gegen die Verarbeitung Sie betreffender
-personenbezogener Daten, die aufgrund Art. 6 Abs. 1 lit. f DSGVO (Datenverarbeitung auf der Grundlage einer Interessenabwägung) erfolgt,
-Widerspruch einzulegen; dies gilt auch für ein auf diese Bestimmung gestütztes Profiling im Sinne von Art. 4 Nr. 4 DSGVO.
-
-Legen Sie Widerspruch ein, werden wir Ihre personenbezogenen Daten nicht mehr verarbeiten, es sei denn, wir können zwingende schutzwürdige
-Gründe für die Verarbeitung nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der
-Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.
-
-##### Empfänger eines Widerspruchs {#empfänger-eines-widerspruchs}
-
-Christian Schleifer  
-Hermine-von-Parish-Straße 86  
-81245 München  
-Deutschland
-
-#### Fragen an den Datenschutzbeauftragten
-
-Wenn Sie Fragen zum Datenschutz haben, schreiben Sie uns bitte eine E-Mail (chr.schleifer@gmail.com) oder wenden Sie sich direkt an die
-für den Datenschutz verantwortliche Person:
-
-Christian Schleifer  
-Hermine-von-Parish-Straße 86  
-81245 München  
-Deutschland
-
-_Die Datenschutzerklärung wurde mithilfe der activeMind AG erstellt, den Experten für
-[externe Datenschutzbeauftragte](https://www.activemind.de/datenschutz/datenschutzbeauftragter/) (Version #2020-09-30)._
+<span id="änderungen-der-datenschutzbestimmungen">Last updated 13 December 2026.</span>

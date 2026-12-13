@@ -1,7 +1,13 @@
 {% extends "base.html" %}
 {% block content %}
-  <p class="breadcrumb"><a href="/">Home</a> » Posts</p>
   <h1>{{ section.title }}</h1>
-  <p>{{ section.description }}</p>
-  {{ <listing posts={section.pages} heading="h2" /> }}
+  <ul class="archive">
+    {% for post in section.pages %}
+      <li>
+        {{ <published post={post} /> }}
+        <h2><a href="{{ post.permalink }}">{{ post.title }}</a></h2>
+        <p>{{ post.description }}</p>
+      </li>
+    {% endfor %}
+  </ul>
 {% endblock %}

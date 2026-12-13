@@ -9,6 +9,7 @@ aliases = [
 ]
 
 [extra]
+short_title = "Dependency Injection Without the Bloat"
 image = "posts/dependency-injection-without-the-bloat/index.png"
 +++
 

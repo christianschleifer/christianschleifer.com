@@ -1,22 +1,21 @@
 +++
-title = "Imprint"
+title = "Legal Notice"
+description = "Contact details for Christian Schleifer, the operator and editor of christianschleifer.com."
 +++
 
-#### Angaben gemäß §5 TMG {#angaben-gemäß-5-tmg}
+## Website operator {#angaben-gemäß-5-tmg}
 
-Christian Schleifer  
-Hermine-von-Parish-Straße 86  
-81245 München  
-Deutschland
+Christian Schleifer\
+Hermine-von-Parish-Straße 86\
+81245 München\
+Germany
 
-#### Kontakt
+<span id="verantwortlich-für-den-inhalt-gem-55-abs-2-rstv">I run this personal website and am responsible for
+its editorial content under [§ 18(2) of the German Interstate Media Treaty (MStV)](https://www.gesetze-bayern.de/Content/Document/MStV-18).</span>
 
-Email: chr.schleifer@gmail.com  
-Telefon: +49 176 84880604
+## Contact {#kontakt}
 
-#### Verantwortlich für den Inhalt gem. §55 Abs. 2 RStV {#verantwortlich-für-den-inhalt-gem-55-abs-2-rstv}
+[chr.schleifer@gmail.com](mailto:chr.schleifer@gmail.com)\
+[+49 176 84880604](tel:+4917684880604)
 
-Christian Schleifer  
-Hermine-von-Parish-Straße 86  
-81245 München  
-Deutschland
+The [privacy policy](@/privacy-policy.md#contact) explains how I handle inquiries.

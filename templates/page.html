@@ -1,8 +1,21 @@
 {% extends "base.html" %}
+{% block head %}
+  {% if page.translations | length > 1 %}
+    {% for translation in page.translations %}
+      <link rel="alternate" hreflang="{{ translation.lang }}" href="{{ translation.permalink }}">
+    {% endfor %}
+  {% endif %}
+{% endblock %}
 {% block content %}
-  <p class="breadcrumb"><a href="/">Home</a> » {{ page.title }}</p>
   <h1>{{ page.title }}</h1>
-  <div class="prose"{% if page.slug in ["privacy-policy", "imprint"] %} lang="de"{% endif %}>
+  {% for translation in page.translations %}
+    {% if translation.lang != lang %}
+      <a class="translation" href="{{ translation.permalink }}" lang="{{ translation.lang }}" hreflang="{{ translation.lang }}">
+        {{ "Auf Deutsch lesen" if translation.lang == "de" else "Read in English" }}
+      </a>
+    {% endif %}
+  {% endfor %}
+  <div class="prose">
     {{ page.content | safe }}
   </div>
 {% endblock %}
