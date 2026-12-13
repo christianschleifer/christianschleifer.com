@@ -17,8 +17,8 @@ image = "posts/building-a-key-value-store-in-rust/index.png"
 ## Introduction
 
 It has been some time since I published the last article. As it often happens with side projects / hobby interests, I got a little
-sidetracked. So this blog post won't be a continuation of my machine learning blog posts. I'm sure I will soon pick up the machine learning
-journey at some point in time though 🙃.
+sidetracked. So I'm taking a break from writing about machine learning to explore storage engines. I'm sure I'll get back to machine
+learning soon though 🙃.
 
 In my job as a software engineer at Amazon, I recently had to think a lot about the tradeoffs of different database technologies for various
 data models. Obviously, this was the perfect time to pick up Martin Kleppmann's fantastic book
@@ -28,7 +28,7 @@ Also, I wanted to get my feet wet with Rust. I have started to learn Rust during
 free time, but haven't done any side projects with it since then. I'm inspired by the very informative videos that Jon Gjengset is sharing
 in his [YouTube channel](https://www.youtube.com/@jonhoo) (they're really worth watching! His technical expertise is astonishing).
 
-To sum up, the motivation for this blog post was to
+To sum up, my goals for this project were to
 
 1. Re-read parts of 'Designing Data-Intensive Applications'
 2. Implement some techniques discussed in the book to gain a deeper understanding and
@@ -210,8 +210,7 @@ For this project, I've collected the following high-level design decisions:
 
 ## Implementing kv-store
 
-When writing this blog post, I realized that it might be an overkill to walk through the complete `kv-store` implementation in this blog
-post. So instead, I decided to just go through the SET operation as an example and point out the most important things.
+To keep the walkthrough manageable, I'll use the SET operation as an example and point out the most important parts of `kv-store`.
 
 For those interested: You can find the complete code of `kv-store` at <https://github.com/ChristianSchleifer/kv-store>.
 
@@ -359,7 +358,7 @@ our reads and writes are served in O(1) time.
 ## Tradeoffs
 
 We might be thinking now: 'Great, this greatly improved our read performance while not having any disadvantages'. We'd be wrong. If there is
-one key takeaway from this blog post, then it's
+one key takeaway from this article, then it's
 
 > For every solution/approach, there are tradeoffs. Make sure to analyze them. Then evaluate the tradeoffs and decide whether they are a
 > good fit for your problem.
@@ -387,5 +386,4 @@ Writing a storage engine seems pretty straight forward. But as always, the devil
 multithreading, buffered I/O, log compaction, index persistence, handling of crashes during writes to the database file, distribution across
 multiple machines etc.
 
-However, to grasp the basic principles that underlay a simplistic storage engine, this small project was very helpful to me. And I hope,
-that this blog post was helpful to you as well 🙂.
+This small project helped me grasp the basic principles of a storage engine. I hope the walkthrough helped you as well 🙂.

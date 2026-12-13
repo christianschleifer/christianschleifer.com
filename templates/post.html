@@ -4,7 +4,7 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "BlogPosting",
+      "@type": "Article",
       "headline": {{ page.title | json_encode | replace(from="<", to="\\u003c") | safe }},
       "datePublished": "{{ page.date }}",
       {% if page.extra.image %}
@@ -34,15 +34,15 @@
     <button id="copy-link" type="button" aria-live="polite" hidden>Copy link</button>
     <a href="#top">Back to top ↑</a>
   </div>
-  <nav class="adjacent" aria-label="Other posts">
+  <nav class="adjacent" aria-label="Other articles">
     {% if page.lower %}
       <a rel="next" href="{{ page.lower.permalink }}">
-        <span>← Newer post</span>{{ page.lower.extra.short_title or page.lower.title }}
+        <span>← Newer article</span>{{ page.lower.extra.short_title or page.lower.title }}
       </a>
     {% endif %}
     {% if page.higher %}
       <a rel="prev" href="{{ page.higher.permalink }}">
-        <span>Older post →</span>{{ page.higher.extra.short_title or page.higher.title }}
+        <span>Older article →</span>{{ page.higher.extra.short_title or page.higher.title }}
       </a>
     {% endif %}
   </nav>

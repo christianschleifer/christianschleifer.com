@@ -1,6 +1,6 @@
 +++
-title = "Posts"
-description = "All the articles I've posted."
+title = "Writing"
+description = "Technical articles by Christian Schleifer."
 sort_by = "date"
 template = "posts.html"
 page_template = "post.html"

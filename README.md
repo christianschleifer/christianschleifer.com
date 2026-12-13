@@ -1,11 +1,12 @@
 # christianschleifer.com
 
-Christian Schleifer’s [personal blog](https://www.christianschleifer.com), built
-with [Zola 0.23.6](https://github.com/getzola/zola/releases/tag/v0.23.6).
+[Christian Schleifer](https://www.christianschleifer.com) is a software engineer based in Munich. His personal
+website includes his [background](https://www.christianschleifer.com/about/), [CV](https://www.christianschleifer.com/cv/),
+contact details, and [technical writing](https://www.christianschleifer.com/posts/).
 
 ## Development
 
-Install the Zola binary for your platform and run these commands from the repository root.
+Install [Zola 0.23.6](https://github.com/getzola/zola/releases/tag/v0.23.6) and run these commands from the repository root.
 
 ```sh
 zola serve
@@ -19,7 +20,20 @@ zola check
 zola build
 ```
 
-## Writing
+## Updating the site
+
+| Content | Source |
+| --- | --- |
+| Name, site description, email and profile links | `zola.toml` |
+| Homepage introduction and portrait | `content/_index.md` and `static/christian-schleifer.jpg` |
+| Background | `content/about.md` |
+| CV page and downloadable PDF | `content/cv.md` and `static/cv/Christian_Schleifer_CV.pdf` |
+| Technical writing | `content/posts/_index.md` and the articles in `content/posts/` |
+| Legal notice and privacy policy | `content/imprint.md`, `content/privacy-policy.md` and their German `.de.md` versions |
+
+Keep contact details consistent across the homepage, CV, and both languages of the legal pages.
+
+### Publishing an article
 
 Create a Markdown file in `content/posts/`. Its filename determines the URL. For example,
 `content/posts/bitmap-in-rust.md` becomes `/posts/bitmap-in-rust/`. Start with TOML front matter.
@@ -33,7 +47,7 @@ date = 2025-01-12T20:00:00+01:00
 ```
 
 Use level-two headings for sections. Zola builds the table of contents and highlights fenced code blocks. Link to other
-posts with Markdown such as `[Indices and Bitmaps](@/posts/indices-and-bitmaps.md)` so Zola can check the destination.
+articles with Markdown such as `[Indices and Bitmaps](@/posts/indices-and-bitmaps.md)` so Zola can check the destination.
 
 For a custom social preview, place a PNG in `static/posts/<slug>/index.png` and set `image = "posts/<slug>/index.png"`
 under `[extra]` in the front matter.
@@ -56,8 +70,9 @@ privacy notices if logging changes.
 
 ## Existing links
 
-Keep the aliases in the post and section front matter. They redirect the former search and tag URLs to the post
-index or to the article previously listed at that URL. They do not appear in the sitemap.
+The Writing section keeps its original `/posts/` URL. Keep the aliases in the article and section front matter.
+They redirect the former search and tag URLs to the Writing section or to the article previously listed at that URL.
+They do not appear in the sitemap.
 
 Zola publishes `/sitemap.xml` and lists it in `/robots.txt`. The static sitemap index and the copy made during the
 Amplify build keep `/sitemap-index.xml` and `/sitemap-0.xml` available to crawlers that already know those URLs.

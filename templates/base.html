@@ -51,9 +51,11 @@
     <header lang="en">
       <a class="home" href="/" aria-label="{{ config.author }} home">{{ config.title }}</a>
       <nav aria-label="Main">
-        {% for item in ["About", "CV", "Posts"] %}
-          {% set path = "/" ~ item | lower ~ "/" %}
-          <a href="{{ path }}"{% if current_path == path %} aria-current="page"{% elif page and page.date and item == "Posts" %} aria-current="location"{% endif %}>{{ "Writing" if item == "Posts" else item }}</a>
+        {% set about = get_page(path="about.md", lang="en") %}
+        {% set cv = get_page(path="cv.md", lang="en") %}
+        {% set writing = get_section(path="posts/_index.md", lang="en", metadata_only=true) %}
+        {% for item in [about, cv, writing] %}
+          <a href="{{ item.path }}"{% if current_path == item.path %} aria-current="page"{% elif page and item.relative_path in page.ancestors %} aria-current="location"{% endif %}>{{ item.title }}</a>
         {% endfor %}
         <button id="theme" type="button" aria-label="Dark mode for this tab" title="Toggle dark mode for this tab" hidden>
           {{ <icon name="moon" /> }}

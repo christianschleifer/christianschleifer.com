@@ -9,8 +9,8 @@ image = "posts/bitmap-in-rust/index.png"
 
 ## Introduction
 
-In the [last blog post](@/posts/indices-and-bitmaps.md), we took a look at database indices. Bitmaps are one of the many data structures that can be
-used to power such an index.
+In [Indices and Bitmaps](@/posts/indices-and-bitmaps.md), we took a look at database indices. Bitmaps are one of the many data structures
+that can be used to power such an index.
 
 Time to implement a bitmap ourselves. I use Rust to do this, though any other programming language could be used. The full code can be found
 at <https://github.com/christianschleifer/bitmaps-in-rust>.
@@ -353,7 +353,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; fini
 
 ## Bit Unions
 
-Remember the Islay distillery example from the [last blog post](@/posts/indices-and-bitmaps.md#using-a-bitmap-as-index)?
+Remember the [Islay distillery example](@/posts/indices-and-bitmaps.md#using-a-bitmap-as-index)?
 
 We built indices for the `region` column of our `distilleries` table:
 
@@ -489,5 +489,4 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; fini
 
 ## Summary
 
-In this blog post, we have built a straightforward implementation of a bitmap, which allows us to set and get bits. It also provides the
-functionality to do unions between bitmaps.
+We've built a bitmap that lets us set and get individual bits and compute the union of two bitmaps.

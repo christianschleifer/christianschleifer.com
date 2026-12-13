@@ -2,8 +2,12 @@
 
 ## Project Structure
 
-This is a Zola blog. Site settings live in `zola.toml`. Edit the homepage in `content/_index.md`, posts in
-`content/posts/`, and standalone pages in `content/`. Keep existing filenames and heading IDs stable for incoming links.
+This is Christian Schleifer’s personal website, built with Zola. The homepage introduces Christian’s work as a
+software engineer and provides contact links. About, CV, and Writing are separate sections of the site.
+
+Edit site settings and contact links in `zola.toml`, the homepage in `content/_index.md`, and the profile and CV in
+`content/about.md` and `content/cv.md`. The PDF lives in `static/cv/`. Keep technical articles in `content/posts/`
+and the English and German legal pages in `content/`. Preserve existing filenames, aliases, and heading IDs for incoming links.
 
 Tera templates live in `templates/`. Shared components are in `templates/components.html` and SVGs in
 `templates/icons/`. Static assets, CSS and JavaScript live in `static/`. Zola writes generated files to `dist/`. AWS
@@ -23,7 +27,7 @@ color schemes for style changes.
 ## Coding Style
 
 Use two-space indentation in templates, CSS, and JavaScript. Prefer semantic HTML and native browser features. Use TOML
-front matter in Markdown and `@/posts/filename.md` for internal post links.
+front matter in Markdown and `@/posts/filename.md` for internal article links.
 
 ## Commits and Pull Requests
 

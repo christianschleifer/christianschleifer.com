@@ -15,8 +15,8 @@ image = "posts/dependency-injection-without-the-bloat/index.png"
 
 ## Dependency Injection Pattern != Dependency Injection Framework {#dependency-injection-pattern--dependency-injection-framework}
 
-When reading Wikipedia, blog posts or when asking your favorite LLM, the dependency injection (design) pattern and dependency injection
-frameworks are often considered to be one and the same. In the Java ecosystem, it is broadly assumed that neither can exit without the
+Explanations on Wikipedia, in technical articles, and from LLMs often treat the dependency injection pattern and dependency injection
+frameworks as one and the same. In the Java ecosystem, it is broadly assumed that neither can exist without the
 other. That is why advantages and disadvantages are not properly attributed to one or the other. I'm convinced that the dependency injection
 pattern helps me write better code. I'm sceptical that dependency injection frameworks like Google Guice provide enough benefits that would
 justify the complexity they add to a project. Let me explain my reasoning.
@@ -323,6 +323,6 @@ out some additional lines of code to create objects.
 
 ## Conclusion
 
-As I stated in the beginning of this post, I'm convinced that the dependency injection pattern helps me write better code. However, I can't
+As I stated at the beginning of this article, I'm convinced that the dependency injection pattern helps me write better code. However, I can't
 see advantages that justify the cost of using dependency injection frameworks. Maybe these frameworks are just a relic of a pre-LLM past.
 While I disagree and commit to using these frameworks at my job, I do not use them in my private coding projects.

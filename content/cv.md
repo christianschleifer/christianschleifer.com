@@ -1,6 +1,6 @@
 +++
 title = "CV"
-description = "CV of Christian Schleifer."
+description = "Christian Schleifer’s work experience, education, and technical skills as a software engineer. View or download his CV as a PDF."
 +++
 
 <div>

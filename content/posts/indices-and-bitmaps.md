@@ -9,8 +9,7 @@ image = "posts/indices-and-bitmaps/index.png"
 
 ## Introduction
 
-In the last months, a project at work had me dive deep into the details of bitmaps. In this blog post series, I want to give an introduction
-to bitmaps.
+A project at work recently had me dive deep into the details of bitmaps. In this series, I want to introduce you to how they work.
 
 To make this a bit more tangible, let's start with something you might be more familiar with. Let's say you are running an e-commerce
 platform for whiskies. Your inventory is stored in a relational database. The (super simplified) database schema for whisky distilleries you
@@ -64,8 +63,8 @@ the entry `Islay`. In this case, the database would know that it had to retrieve
 ## Index Types
 
 There is a wide variety of data structures that can be used to implement such indices. As an example, have a look at the index types that
-[Postgres supports](https://www.postgresql.org/docs/current/indexes-types.html). As part of this blogpost, we'll look at bitmaps, and how
-they can be used to implement indices. Especially [OLAP](https://en.wikipedia.org/wiki/Online_analytical_processing) databases oftentimes
+[Postgres supports](https://www.postgresql.org/docs/current/indexes-types.html). Here, we'll look at how bitmaps can be used to
+implement indices. Especially [OLAP](https://en.wikipedia.org/wiki/Online_analytical_processing) databases oftentimes
 support bitmap indices (e.g. [Apache Druid](https://druid.apache.org/)), but also
 [OLTP](https://en.wikipedia.org/wiki/Online_transaction_processing) databases like Postgres can make use of bitmap conversions when
 answering certain SQL queries.
